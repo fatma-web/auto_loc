@@ -1,5 +1,6 @@
 package tn.esprit.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,17 +35,17 @@ public class Vehicule {
     @ManyToOne
     @JoinColumn(name = "agence_id")
     private Agence agence;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Maintenance> maintenances = new ArrayList<>();
 
-    @ManyToMany
+    @ManyToMany(fetch=FetchType.EAGER)
     @JoinTable(
         name = "vehicule_equipement",
         joinColumns = @JoinColumn(name = "vehicule_id"),
         inverseJoinColumns = @JoinColumn(name = "equipement_id"))
     private List<Equipement> equipements = new ArrayList<>();
-
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule")
     private List<Reservation> reservations = new ArrayList<>();
 }
