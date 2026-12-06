@@ -1,6 +1,7 @@
 package tn.esprit.autolocapi.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,10 +24,12 @@ public class Agence {
     private String ville;
     private String adresse;
     private String telephone;
+
     @JsonIgnore
     @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     private List<Employe> employes = new ArrayList<>();
-    @JsonIgnore
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     private List<Vehicule> vehicules = new ArrayList<>();
 }

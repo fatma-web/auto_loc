@@ -13,4 +13,6 @@ public interface Ivehiculeservice {
     void deleteById(Long id);
     List<Vehicule> findByStatut(StatutVehicule statut);
     List<Vehicule> findByAgence(Long idAgence);
+    Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
+    Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
 }
