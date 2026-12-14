@@ -74,4 +74,18 @@ public class Iagenceserviceimp implements Iagenceservice {
         }
         return agenceSauvegardee;
     }
+    @Override
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> rechercherNomFinitPar(String texte) {
+        return agenceRepository.findByNomEndingWith(texte);
+    }
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence();
+    }
+
 }

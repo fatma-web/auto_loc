@@ -11,4 +11,7 @@ public interface Iagenceservice {
     Agence update(Long id, Agence agence);
     void deleteById(Long id);
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+    List<Agence> rechercherParVille(String ville);       // 4
+    List<Agence> rechercherNomFinitPar(String texte);    // 7
+    List<Object[]> countVehiculesByAgence();
 }

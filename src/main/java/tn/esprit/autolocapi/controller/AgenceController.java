@@ -45,4 +45,17 @@ public class AgenceController {
         agenceService.deleteById(id);
         return ResponseEntity.ok().build();
     }
+    @GetMapping("/recherche/ville")                                      // 4
+    public ResponseEntity<List<Agence>> parVille(@RequestParam String ville) {
+        return ResponseEntity.ok(agenceService.rechercherParVille(ville));
+    }
+
+    @GetMapping("/recherche/nom-finit")                                  // 7
+    public ResponseEntity<List<Agence>> nomFinit(@RequestParam String texte) {
+        return ResponseEntity.ok(agenceService.rechercherNomFinitPar(texte));
+    }
+    @GetMapping("/jpql/count-vehicules")                         // JPQL 3
+    public ResponseEntity<List<Object[]>> countVehiculesByAgence() {
+        return ResponseEntity.ok(agenceService.countVehiculesByAgence());
+    }
 }

@@ -8,7 +8,7 @@ import tn.esprit.autolocapi.domain.Maintenance;
 import tn.esprit.autolocapi.repository.MaintenanceRepository;
 
 import java.util.List;
-
+import java.time.LocalDate;
 @Service
 @RequiredArgsConstructor
 public class Imaintenanceserviceimp implements Imaintenanceservice {
@@ -46,5 +46,9 @@ public class Imaintenanceserviceimp implements Imaintenanceservice {
     public void deleteById(Long id) {
         findById(id);
         maintenanceRepository.deleteById(id);
+    }
+    @Override
+    public List<Maintenance> rechercherFinEntre(LocalDate debut, LocalDate fin) {
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

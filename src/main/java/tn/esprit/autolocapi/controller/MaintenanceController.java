@@ -9,7 +9,8 @@ import tn.esprit.autolocapi.domain.Maintenance;
 import tn.esprit.autolocapi.service.Imaintenanceservice;
 
 import java.util.List;
-
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 @RestController
 @RequestMapping("/api/maintenances")
 @RequiredArgsConstructor
@@ -50,5 +51,11 @@ public class MaintenanceController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                 "idMaintenance est obligatoire dans le corps JSON");
         }
+    }
+    @GetMapping("/recherche/fin-entre")                                  // 16
+    public ResponseEntity<List<Maintenance>> finEntre(
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return ResponseEntity.ok(maintenanceService.rechercherFinEntre(debut, fin));
     }
 }

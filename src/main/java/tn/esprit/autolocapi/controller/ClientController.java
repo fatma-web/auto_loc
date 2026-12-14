@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import tn.esprit.autolocapi.domain.Client;
 import tn.esprit.autolocapi.service.Iclientservice;
-
+import jakarta.validation.Valid;
+import tn.esprit.autolocapi.dto.ClientRequestDto;
+import tn.esprit.autolocapi.dto.ClientResponseDto;
 import java.util.List;
 
 @RestController
@@ -23,13 +25,13 @@ public class ClientController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Client> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(clientService.findById(id));
+    public ResponseEntity<ClientResponseDto> consulterClient(@PathVariable Long id) {
+        return ResponseEntity.ok(clientService.consulterClient(id));
     }
 
     @PostMapping
-    public ResponseEntity<Client> create(@RequestBody Client client) {
-        return ResponseEntity.ok(clientService.save(client));
+    public ResponseEntity<ClientResponseDto> ajouterClient(@Valid @RequestBody ClientRequestDto dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(clientService.ajouterClient(dto));
     }
 
     @PutMapping
@@ -50,5 +52,9 @@ public class ClientController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                 "idClient est obligatoire dans le corps JSON");
         }
+    }
+    @GetMapping("/jpql/count-reservations")                      // JPQL 4
+    public ResponseEntity<List<Object[]>> countReservationsByClient() {
+        return ResponseEntity.ok(clientService.countReservationsByClient());
     }
 }
