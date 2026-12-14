@@ -12,7 +12,11 @@ import tn.esprit.autolocapi.repository.VehiculeRepository;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class Iagenceserviceimp implements Iagenceservice {
@@ -86,6 +90,14 @@ public class Iagenceserviceimp implements Iagenceservice {
     @Override
     public List<Object[]> countVehiculesByAgence() {
         return agenceRepository.countVehiculesByAgence();
+    }
+    // Question 2 : 2 minutes après la fin de chaque exécution
+    @Scheduled(fixedDelay = 120000)
+    public void suivreNombreAgences() {
+        List<Agence> agences = agenceRepository.findAll();
+        log.info("[SUIVI AGENCES] Nombre total d'agences : {} | Date et heure : {}",
+            agences.size(),
+            LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
     }
 
 }

@@ -11,9 +11,13 @@ import tn.esprit.autolocapi.domain.StatutVehicule;
 import tn.esprit.autolocapi.domain.Vehicule;
 import tn.esprit.autolocapi.repository.EquipementRepository;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
-
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class Ivehiculeserviceimp implements Ivehiculeservice {
@@ -166,5 +170,28 @@ public class Ivehiculeserviceimp implements Ivehiculeservice {
     @Override
     public List<Vehicule> getVehiculesByAgence(Long idAgence) {
         return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+    // ===== Planification =====
+
+    private static final DateTimeFormatter FORMAT =
+        DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
+    // Question 1 : 5 s après le démarrage, puis toutes les 60 s
+    @Scheduled(initialDelay = 5000, fixedRate = 60000)
+    public void actualiserEtatVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        log.info("[ACTUALISATION] Nombre total de véhicules : {} | Date et heure : {}",
+            vehicules.size(), LocalDateTime.now().format(FORMAT));
+    }
+
+    // Question 3 : tous les lundis à 09h00
+    @Scheduled(cron = "0 0 9 * * MON")
+    public void genererRapportVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        int total = vehicules.size();
+        log.info("========== RAPPORT HEBDOMADAIRE DES VÉHICULES ==========");
+        log.info("Nombre total de véhicules : {}", total);
+        log.info("Date et heure de génération : {}", LocalDateTime.now().format(FORMAT));
+        log.info("========================================================");
     }
 }
